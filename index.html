@@ -20,6 +20,8 @@
       --success-text: #166534;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
+      --info-bg: #eff6ff;
+      --info-text: #1e40af;
     }
 
     * {
@@ -216,6 +218,15 @@
       margin-top: 8px;
     }
 
+    .info-box {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
@@ -265,7 +276,7 @@
       </div>
       <h1 id="hero-title">Chính sách bảo mật</h1>
       <p id="hero-subtitle">
-        Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian và quyền kiểm soát dữ liệu của người dùng.
+        Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian, quảng cáo Google AdMob và thanh toán Google Play.
       </p>
       <div class="lang-switch" role="tablist" aria-label="Language switcher">
         <button type="button" id="btn-vi" class="lang-btn active" onclick="setLanguage('vi')">Tiếng Việt</button>
@@ -327,41 +338,58 @@
         <h2><span class="step-num">3</span> Các quyền hệ thống khác được sử dụng</h2>
         <ul>
           <li><strong>Dịch vụ chạy nền &amp; Tối ưu hóa Pin (<span class="code-inline">FOREGROUND_SERVICE</span>, <span class="code-inline">POST_NOTIFICATIONS</span>, <span class="code-inline">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</span>):</strong> Duy trì dịch vụ lắng nghe thông báo và loa đọc tiền hoạt động ổn định 24/7 ngay cả khi màn hình khóa.</li>
-          <li><strong>Kết nối Internet (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Dùng để gửi yêu cầu HTTP POST tới kênh đích do bạn cài đặt, đẩy bù hàng đợi Offline khi có mạng trở lại và đồng bộ trạng thái gói VIP với Google Play.</li>
+          <li><strong>Kết nối Internet (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Dùng để gửi yêu cầu HTTP POST tới kênh đích do bạn cài đặt, đẩy bù hàng đợi Offline khi có mạng trở lại, tải quảng cáo có thưởng Google AdMob (với gói Miễn phí) và đồng bộ gói VIP với Google Play.</li>
+          <li><strong>Mã nhận dạng quảng cáo (<span class="code-inline">com.google.android.gms.permission.AD_ID</span>):</strong> Chỉ được thư viện Google Mobile Ads (AdMob) sử dụng để phân phối quảng cáo có thưởng, đo lường hiệu quả và chống gian lận quảng cáo cho người dùng gói Miễn phí.</li>
           <li><strong>Danh sách ứng dụng đã cài trên máy:</strong> Khi bạn bấm nút chọn thêm ứng dụng nguồn trên điện thoại, NotiHook truy vấn cục bộ danh sách ứng dụng có biểu tượng khởi chạy để bạn chọn. Danh sách này chỉ hiển thị tại chỗ trên máy và không bao giờ gửi ra bên ngoài.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">4</span> Gói Miễn phí 24h &amp; Thanh toán VIP qua Google Play</h2>
+        <h2><span class="step-num">4</span> Quảng cáo có thưởng (Google AdMob) &amp; Dữ liệu bên thứ ba</h2>
         <p>
-          NotiHook cung cấp gói sử dụng miễn phí gia hạn theo chu kỳ 24 giờ (bằng thao tác mở ứng dụng điểm danh) và các gói thuê bao VIP tùy chọn theo tháng/năm giúp dịch vụ chạy liên tục 24/7 không cần điểm danh hàng ngày.
+          Để duy trì gói sử dụng miễn phí, NotiHook tích hợp dịch vụ <strong>Google AdMob</strong> dưới hình thức <em>Quảng cáo có thưởng (Rewarded Ads)</em>. Người dùng gói Miễn phí có thể chủ động bấm xem một video quảng cáo ngắn để làm mới thời hạn hoạt động thêm 24 giờ.
+        </p>
+        <ul>
+          <li><strong>Dữ liệu Google AdMob có thể thu thập tự động:</strong> Mã nhận dạng quảng cáo thiết bị (Advertising ID), địa chỉ IP (ước lượng vị trí gần đúng), thông tin chẩn đoán thiết bị và tương tác quảng cáo nhằm phân phối quảng cáo phù hợp và ngăn chặn gian lận.</li>
+          <li><strong>Tách biệt tuyệt đối với thông báo giao dịch:</strong> Nội dung thông báo ngân hàng, số tiền, Webhook và cấu hình cá nhân của bạn <strong>không bao giờ</strong> được gửi hoặc chia sẻ cho Google AdMob hay bất kỳ đối tác quảng cáo nào.</li>
+          <li><strong>Không quảng cáo với thành viên VIP:</strong> Người dùng đăng ký gói VIP qua Google Play sẽ không cần xem quảng cáo gia hạn hàng ngày.</li>
+          <li><strong>Quyền kiểm soát của bạn:</strong> Bạn có thể đặt lại hoặc xóa Mã nhận dạng quảng cáo trong <em>Cài đặt Android ➔ Google ➔ Quảng cáo</em>, và tham khảo chi tiết tại <a class="contact-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a> và <a class="contact-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Cách Google sử dụng thông tin quảng cáo</a>.</li>
+        </ul>
+        <div class="info-box">
+          Mọi dữ liệu truyền tải bởi thư viện Google Mobile Ads (AdMob) và Google Play Billing đều được mã hóa trong quá trình truyền (HTTPS/TLS).
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">5</span> Gói Miễn phí 24h &amp; Thanh toán VIP qua Google Play</h2>
+        <p>
+          NotiHook cung cấp gói sử dụng miễn phí làm mới chu kỳ 24 giờ thông qua quảng cáo có thưởng và các gói thuê bao VIP tùy chọn theo tháng/6 tháng/năm giúp dịch vụ chạy liên tục 24/7 không quảng cáo.
         </p>
         <ul>
           <li>Mọi giao dịch nâng cấp, gia hạn hoặc hủy gói VIP được xử lý hoàn toàn qua hệ thống thanh toán chính chủ <strong>Google Play Billing</strong>.</li>
           <li>NotiHook không thu thập, không xử lý và không lưu trữ số thẻ ngân hàng, mật khẩu ví điện tử hay thông tin thanh toán cá nhân của bạn.</li>
-          <li>Ứng dụng chỉ lưu trạng thái gói thuê bao hợp lệ trả về từ Google Play để mở khóa tính năng VIP và hỗ trợ khôi phục khi bạn đổi thiết bị.</li>
+          <li>Ứng dụng chỉ lưu trạng thái gói thuê bao hợp lệ trả về từ Google Play để mở khóa tính năng VIP và hỗ trợ khôi phục khi bạn cài lại ứng dụng hoặc đổi thiết bị.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">5</span> Lưu trữ cục bộ, Bảo mật &amp; Xóa dữ liệu</h2>
+        <h2><span class="step-num">6</span> Lưu trữ cục bộ, Bảo mật &amp; Xóa dữ liệu</h2>
         <ul>
           <li><strong>Lưu trữ cục bộ:</strong> Toàn bộ cấu hình luồng, kênh nhận, khóa bí mật (HMAC Secret / Bot Token), thống kê doanh thu ngày và tối đa 300 bản ghi nhật ký gần nhất được lưu trong bộ nhớ riêng tư của ứng dụng (<span class="code-inline">SharedPreferences</span>) trên thiết bị của bạn.</li>
           <li><strong>Che ẩn dữ liệu nhạy cảm:</strong> Mã bảo mật và Bot Token được tự động che ẩn khỏi phần xem trước nhật ký.</li>
-          <li><strong>Quyền xóa dữ liệu 100%:</strong> Bạn có thể xóa toàn bộ nhật ký ngay trong Tab <em>Nhật ký</em>, xóa bộ đếm doanh thu trong Tab <em>Tổng quan</em>, hoặc gỡ cài đặt ứng dụng / Xóa dữ liệu ứng dụng trong Cài đặt Android để xóa vĩnh viễn toàn bộ dữ liệu mà không cần gửi yêu cầu tới nhà phát triển.</li>
+          <li><strong>Quyền xóa dữ liệu 100%:</strong> Vì nhà phát triển không lưu dữ liệu người dùng trên máy chủ riêng, bạn có thể xóa vĩnh viễn toàn bộ dữ liệu bất kỳ lúc nào bằng cách xóa nhật ký trong ứng dụng, chọn <em>Xóa dữ liệu ứng dụng</em> trong Cài đặt Android, hoặc gỡ cài đặt NotiHook.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">6</span> Quyền riêng tư của trẻ em</h2>
+        <h2><span class="step-num">7</span> Quyền riêng tư của trẻ em</h2>
         <p>
           NotiHook là công cụ hỗ trợ quản lý bán hàng và tự động hóa thông báo dành cho người dùng trưởng thành, chủ cửa hàng và doanh nghiệp. Ứng dụng không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em.
         </p>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">7</span> Thay đổi chính sách &amp; Liên hệ</h2>
+        <h2><span class="step-num">8</span> Thay đổi chính sách &amp; Liên hệ</h2>
         <p>
           Chúng tôi có thể cập nhật Chính sách bảo mật này khi bổ sung tính năng mới hoặc để đáp ứng các quy định mới nhất của Google Play. Ngày cập nhật mới nhất luôn được ghi rõ ở đầu trang.
         </p>
@@ -424,15 +452,32 @@
         <h2><span class="step-num">3</span> Other Android Permissions Used</h2>
         <ul>
           <li><strong>Background Operation &amp; Battery Optimization (<span class="code-inline">FOREGROUND_SERVICE</span>, <span class="code-inline">POST_NOTIFICATIONS</span>, <span class="code-inline">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</span>):</strong> Used solely to keep notification forwarding and voice announcements reliable 24/7 when the screen is locked.</li>
-          <li><strong>Network Access (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Required to deliver HTTP POST payloads to your configured endpoints, flush the offline retry queue upon reconnection, and verify Google Play Billing subscriptions.</li>
+          <li><strong>Network Access (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Required to deliver HTTP POST payloads to your configured endpoints, flush the offline retry queue upon reconnection, load optional Google AdMob rewarded ads (for free-tier users), and verify Google Play Billing subscriptions.</li>
+          <li><strong>Advertising ID (<span class="code-inline">com.google.android.gms.permission.AD_ID</span>):</strong> Used exclusively by the Google Mobile Ads (AdMob) SDK to serve opt-in rewarded ads, measure ad performance, and prevent ad fraud for free-tier users.</li>
           <li><strong>Installed App Picker:</strong> When you choose to add a custom source app, NotiHook locally queries launcher apps installed on your device so you can select them. This app list is never collected, stored remotely, or transmitted off your device.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">4</span> Free 24-Hour Sessions &amp; Google Play Billing Subscriptions</h2>
+        <h2><span class="step-num">4</span> Rewarded Ads (Google AdMob) &amp; Third-Party SDKs</h2>
         <p>
-          NotiHook offers free usage via renewable 24-hour check-in sessions as well as optional VIP subscriptions (Monthly, 6-Month, Annual) for uninterrupted 24/7 background operation without daily check-ins.
+          To keep NotiHook accessible for free, the app integrates <strong>Google AdMob</strong> for optional <em>Rewarded Video Ads</em>. Free-tier users may voluntarily choose to watch a short rewarded ad to renew their active background session for another 24 hours.
+        </p>
+        <ul>
+          <li><strong>Data Collected by Google AdMob:</strong> The Google Mobile Ads SDK may automatically collect Device or other IDs (Android Advertising ID), approximate location (derived from IP address), app interaction, and diagnostic/crash information for ad delivery, analytics, and fraud prevention.</li>
+          <li><strong>Strict Separation from Notification Data:</strong> Your bank notifications, transaction amounts, webhook URLs, and routing configurations are <strong>never</strong> shared with Google AdMob or any advertising network.</li>
+          <li><strong>Ad-Free VIP Experience:</strong> Users with an active VIP subscription via Google Play do not need to watch rewarded ads.</li>
+          <li><strong>User Choices &amp; Opt-Out:</strong> You can reset or delete your Android Advertising ID at any time via <em>Android Settings ➔ Google ➔ Ads</em>. Learn more in <a class="contact-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a class="contact-link" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google Uses Advertising Data</a>.</li>
+        </ul>
+        <div class="info-box">
+          All network communication conducted by Google Mobile Ads (AdMob) and Google Play Billing is encrypted in transit via HTTPS/TLS.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">5</span> Free 24-Hour Sessions &amp; Google Play Billing Subscriptions</h2>
+        <p>
+          NotiHook offers free usage via renewable 24-hour sessions (refreshed by watching an optional rewarded ad) as well as optional ad-free VIP subscriptions (Monthly, 6-Month, Annual) for uninterrupted 24/7 background operation.
         </p>
         <ul>
           <li>All VIP subscription purchases, renewals, and cancellations are processed exclusively by <strong>Google Play Billing</strong>.</li>
@@ -442,23 +487,23 @@
       </section>
 
       <section class="card">
-        <h2><span class="step-num">5</span> Local Data Storage, Security &amp; Data Deletion</h2>
+        <h2><span class="step-num">6</span> Local Data Storage, Security &amp; Data Deletion</h2>
         <ul>
           <li><strong>Local-Only Storage:</strong> All routing rules, connectors, secret keys (HMAC secrets / Bot tokens), daily incoming summaries, and up to 300 recent dispatch logs are stored privately on your device using Android <span class="code-inline">SharedPreferences</span>.</li>
           <li><strong>Sensitive Credential Masking:</strong> Secret tokens and Bot API tokens are automatically masked from log previews.</li>
-          <li><strong>Complete Data Deletion:</strong> Because no user data is stored on developer servers, you can permanently delete all data at any time by clearing logs inside the app, clearing app storage in Android Settings, or uninstalling NotiHook.</li>
+          <li><strong>Complete Data Deletion:</strong> Because no user data is stored on developer servers, you can permanently delete all local data at any time by clearing logs inside the app, clearing app storage in Android Settings, or uninstalling NotiHook.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">6</span> Children's Privacy</h2>
+        <h2><span class="step-num">7</span> Children's Privacy</h2>
         <p>
           NotiHook is a business and productivity tool intended for adult store owners and staff. It is not directed toward children under the age of 13, and we do not knowingly collect personal information from children.
         </p>
       </section>
 
       <section class="card">
-        <h2><span class="step-num">7</span> Policy Updates &amp; Contact Us</h2>
+        <h2><span class="step-num">8</span> Policy Updates &amp; Contact Us</h2>
         <p>
           We may update this Privacy Policy periodically to reflect app improvements or Google Play policy requirements. Any changes take effect immediately upon posting with an updated date at the top of this page.
         </p>
@@ -484,11 +529,10 @@
       document.getElementById('btn-en').classList.toggle('active', !isVi);
       document.getElementById('hero-title').textContent = isVi ? 'Chính sách bảo mật' : 'Privacy Policy';
       document.getElementById('hero-subtitle').textContent = isVi
-        ? 'Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian và quyền kiểm soát dữ liệu của người dùng.'
-        : 'Transparent commitment to notification access disclosure, zero-server architecture, and full user data control.';
+        ? 'Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian, quảng cáo Google AdMob và thanh toán Google Play.'
+        : 'Transparent commitment to notification access disclosure, zero-server architecture, Google AdMob rewarded ads, and Google Play Billing.';
     }
 
-    // Tự động hiển thị Tiếng Việt cho người dùng Việt Nam và Tiếng Anh cho nhân viên kiểm duyệt quốc tế của Google Play
     (function autoDetectLanguage() {
       var params = new URLSearchParams(window.location.search);
       var forced = params.get('lang');
