@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotiHook — Privacy Policy / Chính sách bảo mật</title>
+  <meta name="description" content="Official Privacy Policy for NotiHook Android application (com.notihook.sync)." />
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --primary-dark: #093b8e;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 32px 16px 40px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #e0f2fe;
+      max-width: 640px;
+      margin: 0 auto 18px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: -20px auto 48px;
+      padding: 0 14px;
+    }
+
+    .meta-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .meta-item strong {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #e0ecff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin: 8px 0 10px;
+    }
+
+    .card li {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card li strong {
+      color: var(--text);
+    }
+
+    .highlight-box {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .disclosure-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: var(--text);
+    }
+
+    .contact-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 12px 16px 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 {
+        font-size: 22px;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <span class="brand-badge">NotiHook • Android App</span>
+      </div>
+      <h1 id="hero-title">Chính sách bảo mật</h1>
+      <p id="hero-subtitle">
+        Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian và quyền kiểm soát dữ liệu của người dùng.
+      </p>
+      <div class="lang-switch" role="tablist" aria-label="Language switcher">
+        <button type="button" id="btn-vi" class="lang-btn active" onclick="setLanguage('vi')">Tiếng Việt</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================================================================== -->
+    <!-- PHIÊN BẢN TIẾNG VIỆT                                                  -->
+    <!-- ===================================================================== -->
+    <div id="content-vi">
+      <section class="meta-card">
+        <div class="meta-item">
+          <span>Tên ứng dụng</span>
+          <strong>NotiHook</strong>
+        </div>
+        <div class="meta-item">
+          <span>Mã gói Android</span>
+          <strong>com.notihook.sync</strong>
+        </div>
+        <div class="meta-item">
+          <span>Ngày cập nhật</span>
+          <strong>01/12/2026</strong>
+        </div>
+        <div class="meta-item">
+          <span>Email hỗ trợ</span>
+          <strong>your-support-email@gmail.com</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">1</span> Tổng quan &amp; Cam kết cốt lõi</h2>
+        <p>
+          <strong>NotiHook</strong> là ứng dụng tiện ích trên Android giúp chủ cửa hàng và nhân viên tự động chuyển tiếp thông báo giao dịch (biến động số dư ngân hàng, ví điện tử, đơn hàng) tới các điểm đích do chính người dùng cấu hình (Webhook Website/POS, Zalo Bot, Telegram Bot, Discord, Google Sheets) hoặc phát giọng nói thông báo số tiền (Loa TingTing).
+        </p>
+        <div class="highlight-box">
+          NotiHook hoạt động theo kiến trúc không máy chủ trung gian (Zero-Server): Nhà phát triển KHÔNG thu thập, KHÔNG lưu trữ, KHÔNG đọc trộm và KHÔNG bán nội dung thông báo hay dữ liệu tài chính của người dùng.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">2</span> Công bố rõ ràng về Quyền truy cập thông báo</h2>
+        <p>
+          Để thực hiện chức năng cốt lõi, NotiHook yêu cầu người dùng chủ động cấp quyền <span class="code-inline">Notification Listener Service</span> trong Cài đặt Android.
+        </p>
+        <ul>
+          <li><strong>Phạm vi đọc:</strong> Ứng dụng chỉ lọc và xử lý thông báo từ đúng các ứng dụng nguồn do chính bạn chọn bật trong Luồng định tuyến (hoặc tin nhắn có thẻ đồng bộ loa <span class="code-inline">[TINGTING]</span> khi bật vai trò Loa Nhân viên).</li>
+          <li><strong>Xử lý tại chỗ trên thiết bị:</strong> Việc bóc tách số tiền, lọc hướng dòng tiền (tiền vào/tiền ra), loại trừ từ khóa rác/OTP và phát giọng nói Tiếng Việt diễn ra hoàn toàn cục bộ trên điện thoại của bạn.</li>
+          <li><strong>Truyền thẳng tới điểm đích của bạn:</strong> Nội dung thông báo khớp điều kiện chỉ được gửi trực tiếp từ điện thoại của bạn đến địa chỉ URL Webhook, Zalo Bot, Telegram Bot, Discord hoặc Google Sheets do chính bạn nhập và sở hữu.</li>
+        </ul>
+        <div class="disclosure-box">
+          <strong>Lưu ý an toàn:</strong> Bạn hoàn toàn kiểm soát các ứng dụng nguồn và điểm đích nhận tin. Chúng tôi khuyến nghị luôn sử dụng kết nối bảo mật HTTPS và giữ bật bộ lọc loại trừ mã OTP.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">3</span> Các quyền hệ thống khác được sử dụng</h2>
+        <ul>
+          <li><strong>Dịch vụ chạy nền &amp; Tối ưu hóa Pin (<span class="code-inline">FOREGROUND_SERVICE</span>, <span class="code-inline">POST_NOTIFICATIONS</span>, <span class="code-inline">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</span>):</strong> Duy trì dịch vụ lắng nghe thông báo và loa đọc tiền hoạt động ổn định 24/7 ngay cả khi màn hình khóa.</li>
+          <li><strong>Kết nối Internet (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Dùng để gửi yêu cầu HTTP POST tới kênh đích do bạn cài đặt, đẩy bù hàng đợi Offline khi có mạng trở lại và đồng bộ trạng thái gói VIP với Google Play.</li>
+          <li><strong>Danh sách ứng dụng đã cài trên máy:</strong> Khi bạn bấm nút chọn thêm ứng dụng nguồn trên điện thoại, NotiHook truy vấn cục bộ danh sách ứng dụng có biểu tượng khởi chạy để bạn chọn. Danh sách này chỉ hiển thị tại chỗ trên máy và không bao giờ gửi ra bên ngoài.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">4</span> Gói Miễn phí 24h &amp; Thanh toán VIP qua Google Play</h2>
+        <p>
+          NotiHook cung cấp gói sử dụng miễn phí gia hạn theo chu kỳ 24 giờ (bằng thao tác mở ứng dụng điểm danh) và các gói thuê bao VIP tùy chọn theo tháng/năm giúp dịch vụ chạy liên tục 24/7 không cần điểm danh hàng ngày.
+        </p>
+        <ul>
+          <li>Mọi giao dịch nâng cấp, gia hạn hoặc hủy gói VIP được xử lý hoàn toàn qua hệ thống thanh toán chính chủ <strong>Google Play Billing</strong>.</li>
+          <li>NotiHook không thu thập, không xử lý và không lưu trữ số thẻ ngân hàng, mật khẩu ví điện tử hay thông tin thanh toán cá nhân của bạn.</li>
+          <li>Ứng dụng chỉ lưu trạng thái gói thuê bao hợp lệ trả về từ Google Play để mở khóa tính năng VIP và hỗ trợ khôi phục khi bạn đổi thiết bị.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">5</span> Lưu trữ cục bộ, Bảo mật &amp; Xóa dữ liệu</h2>
+        <ul>
+          <li><strong>Lưu trữ cục bộ:</strong> Toàn bộ cấu hình luồng, kênh nhận, khóa bí mật (HMAC Secret / Bot Token), thống kê doanh thu ngày và tối đa 300 bản ghi nhật ký gần nhất được lưu trong bộ nhớ riêng tư của ứng dụng (<span class="code-inline">SharedPreferences</span>) trên thiết bị của bạn.</li>
+          <li><strong>Che ẩn dữ liệu nhạy cảm:</strong> Mã bảo mật và Bot Token được tự động che ẩn khỏi phần xem trước nhật ký.</li>
+          <li><strong>Quyền xóa dữ liệu 100%:</strong> Bạn có thể xóa toàn bộ nhật ký ngay trong Tab <em>Nhật ký</em>, xóa bộ đếm doanh thu trong Tab <em>Tổng quan</em>, hoặc gỡ cài đặt ứng dụng / Xóa dữ liệu ứng dụng trong Cài đặt Android để xóa vĩnh viễn toàn bộ dữ liệu mà không cần gửi yêu cầu tới nhà phát triển.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">6</span> Quyền riêng tư của trẻ em</h2>
+        <p>
+          NotiHook là công cụ hỗ trợ quản lý bán hàng và tự động hóa thông báo dành cho người dùng trưởng thành, chủ cửa hàng và doanh nghiệp. Ứng dụng không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">7</span> Thay đổi chính sách &amp; Liên hệ</h2>
+        <p>
+          Chúng tôi có thể cập nhật Chính sách bảo mật này khi bổ sung tính năng mới hoặc để đáp ứng các quy định mới nhất của Google Play. Ngày cập nhật mới nhất luôn được ghi rõ ở đầu trang.
+        </p>
+        <p>
+          Nếu bạn có câu hỏi hoặc cần hỗ trợ về quyền riêng tư dữ liệu, vui lòng liên hệ qua email:
+          <a class="contact-link" href="mailto:nvt.21590@gmail.com">nvt.21590@gmail.com</a>
+        </p>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ENGLISH VERSION (FOR GOOGLE PLAY REVIEWERS & INTERNATIONAL USERS)     -->
+    <!-- ===================================================================== -->
+    <div id="content-en" class="hidden">
+      <section class="meta-card">
+        <div class="meta-item">
+          <span>Application Name</span>
+          <strong>NotiHook</strong>
+        </div>
+        <div class="meta-item">
+          <span>Package ID</span>
+          <strong>com.notihook.sync</strong>
+        </div>
+        <div class="meta-item">
+          <span>Last Updated</span>
+          <strong>December 1, 2026</strong>
+        </div>
+        <div class="meta-item">
+          <span>Support Email</span>
+          <strong>your-support-email@gmail.com</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">1</span> Overview &amp; Core Privacy Commitment</h2>
+        <p>
+          <strong>NotiHook</strong> is an Android automation and utility application designed for shop owners and staff to automatically filter and forward transaction notifications (bank balance alerts, e-wallets, e-commerce orders) to user-configured destinations (Custom HTTPS Webhooks/POS, Zalo Bot, Telegram Bot, Discord Webhook, Google Sheets) or announce received amounts locally via Text-to-Speech.
+        </p>
+        <div class="highlight-box">
+          Zero-Server Architecture: The developer operates NO intermediary backend server that collects, stores, inspects, shares, or sells your notification content, financial transactions, or personal data.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">2</span> Prominent Disclosure: Notification Access Permission</h2>
+        <p>
+          To deliver its core functionality, NotiHook requires users to explicitly grant Android's <span class="code-inline">Notification Listener Service</span> permission in system settings.
+        </p>
+        <ul>
+          <li><strong>Strict User-Selected Scope:</strong> NotiHook only processes notifications from the specific source applications enabled by the user in routing rules (or notifications containing the user-configured voice sync tag <span class="code-inline">[TINGTING]</span> when Staff Speaker mode is turned on).</li>
+          <li><strong>On-Device Processing:</strong> Parsing transaction amounts, filtering incoming vs. outgoing transactions, excluding spam/OTP keywords, and speaking alerts aloud are performed 100% locally on your Android device.</li>
+          <li><strong>Direct Point-to-Point Forwarding:</strong> Matching notification payloads are transmitted strictly from your device directly to the endpoints (Webhook URL, Zalo Bot, Telegram Bot, Discord, or Google Sheets) that you explicitly configure and control.</li>
+        </ul>
+        <div class="disclosure-box">
+          <strong>User Security Responsibility:</strong> You have full control over source apps and destination URLs. We strongly recommend using encrypted HTTPS endpoints and keeping OTP keyword exclusions enabled.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">3</span> Other Android Permissions Used</h2>
+        <ul>
+          <li><strong>Background Operation &amp; Battery Optimization (<span class="code-inline">FOREGROUND_SERVICE</span>, <span class="code-inline">POST_NOTIFICATIONS</span>, <span class="code-inline">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</span>):</strong> Used solely to keep notification forwarding and voice announcements reliable 24/7 when the screen is locked.</li>
+          <li><strong>Network Access (<span class="code-inline">INTERNET</span>, <span class="code-inline">ACCESS_NETWORK_STATE</span>):</strong> Required to deliver HTTP POST payloads to your configured endpoints, flush the offline retry queue upon reconnection, and verify Google Play Billing subscriptions.</li>
+          <li><strong>Installed App Picker:</strong> When you choose to add a custom source app, NotiHook locally queries launcher apps installed on your device so you can select them. This app list is never collected, stored remotely, or transmitted off your device.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">4</span> Free 24-Hour Sessions &amp; Google Play Billing Subscriptions</h2>
+        <p>
+          NotiHook offers free usage via renewable 24-hour check-in sessions as well as optional VIP subscriptions (Monthly, 6-Month, Annual) for uninterrupted 24/7 background operation without daily check-ins.
+        </p>
+        <ul>
+          <li>All VIP subscription purchases, renewals, and cancellations are processed exclusively by <strong>Google Play Billing</strong>.</li>
+          <li>NotiHook never collects, accesses, or stores your credit card details, bank credentials, or e-wallet payment information.</li>
+          <li>Only subscription entitlement status returned by Google Play is stored locally to activate VIP features and restore purchases across your devices.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">5</span> Local Data Storage, Security &amp; Data Deletion</h2>
+        <ul>
+          <li><strong>Local-Only Storage:</strong> All routing rules, connectors, secret keys (HMAC secrets / Bot tokens), daily incoming summaries, and up to 300 recent dispatch logs are stored privately on your device using Android <span class="code-inline">SharedPreferences</span>.</li>
+          <li><strong>Sensitive Credential Masking:</strong> Secret tokens and Bot API tokens are automatically masked from log previews.</li>
+          <li><strong>Complete Data Deletion:</strong> Because no user data is stored on developer servers, you can permanently delete all data at any time by clearing logs inside the app, clearing app storage in Android Settings, or uninstalling NotiHook.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">6</span> Children's Privacy</h2>
+        <p>
+          NotiHook is a business and productivity tool intended for adult store owners and staff. It is not directed toward children under the age of 13, and we do not knowingly collect personal information from children.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step-num">7</span> Policy Updates &amp; Contact Us</h2>
+        <p>
+          We may update this Privacy Policy periodically to reflect app improvements or Google Play policy requirements. Any changes take effect immediately upon posting with an updated date at the top of this page.
+        </p>
+        <p>
+          If you have any questions regarding this Privacy Policy or data privacy, please contact us at:
+          <a class="contact-link" href="mailto:nvt.21590@gmail.com">nvt.21590@gmail.com</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 NotiHook. All rights reserved.
+  </footer>
+
+  <script>
+    function setLanguage(lang) {
+      var isVi = lang === 'vi';
+      document.documentElement.lang = isVi ? 'vi' : 'en';
+      document.getElementById('content-vi').classList.toggle('hidden', !isVi);
+      document.getElementById('content-en').classList.toggle('hidden', isVi);
+      document.getElementById('btn-vi').classList.toggle('active', isVi);
+      document.getElementById('btn-en').classList.toggle('active', !isVi);
+      document.getElementById('hero-title').textContent = isVi ? 'Chính sách bảo mật' : 'Privacy Policy';
+      document.getElementById('hero-subtitle').textContent = isVi
+        ? 'Cam kết minh bạch về quyền truy cập thông báo, kiến trúc không máy chủ trung gian và quyền kiểm soát dữ liệu của người dùng.'
+        : 'Transparent commitment to notification access disclosure, zero-server architecture, and full user data control.';
+    }
+
+    // Tự động hiển thị Tiếng Việt cho người dùng Việt Nam và Tiếng Anh cho nhân viên kiểm duyệt quốc tế của Google Play
+    (function autoDetectLanguage() {
+      var params = new URLSearchParams(window.location.search);
+      var forced = params.get('lang');
+      if (forced === 'en' || forced === 'vi') {
+        setLanguage(forced);
+        return;
+      }
+      var browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      setLanguage(browserLang.indexOf('vi') === 0 ? 'vi' : 'en');
+    })();
+  </script>
+</body>
+</html>
